@@ -1,0 +1,19 @@
+# ~/.zshrc.local: settings for this machine only. Not part of the repo.
+# ~/.zshrc loads it before Oh My Zsh, so you can add plugins, PATH entries and zstyle settings here.
+# API keys go in ~/.secrets.zsh (chmod 600), not here.
+
+# More Oh My Zsh plugins (list: https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins)
+# plugins+=(docker kubectl)
+
+# Global npm CLIs that must also load nvm on first use
+# zstyle ':omz:plugins:nvm' lazy-cmd eslint prettier
+
+# Tools in a non-standard place
+# export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+# path+=(/opt/my-tool/bin)
+
+# conda without its slow `conda init` hook
+# [[ -r ~/miniconda3/etc/profile.d/conda.sh ]] && source ~/miniconda3/etc/profile.d/conda.sh
+
+# Your own aliases
+# alias work='cd ~/dev/my-project'

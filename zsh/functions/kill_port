@@ -1,0 +1,26 @@
+# kill_port - force-kill (sudo kill -9) the process(es) that use a TCP port. Uses sudo lsof, so it also finds processes of root and other users.
+#
+# Usage:
+#   kill_port <port>
+#
+# Examples:
+#   kill_port 8000
+kill_port() {
+    emulate -L zsh
+
+    if (( $# != 1 )); then
+        print "Usage: kill_port <port>"
+        return 2
+    fi
+
+    local port="$1"
+    local -a pids
+    pids=(${(f)"$(sudo lsof -t -i tcp:"$port")"})
+
+    if (( ! ${#pids} )); then
+        print "No process in port ${port}"
+    else
+        print "Process in port ${port} found. PID(s): ${(j:, :)pids}. Killing..."
+        sudo kill -9 -- $pids
+    fi
+}

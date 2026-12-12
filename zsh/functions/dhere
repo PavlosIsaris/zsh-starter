@@ -1,0 +1,7 @@
+# dhere - open the current directory in Dolphin (KDE file manager), detached from the terminal.
+#
+# Usage:
+#   dhere
+dhere() {
+    dolphin . >/dev/null 2>&1 &
+}

@@ -1,0 +1,25 @@
+# who_port - show the PID(s) of the process(es) that use a TCP port. Uses sudo, so it also finds processes of root and other users.
+#
+# Usage:
+#   who_port <port>
+#
+# Examples:
+#   who_port 5173
+who_port() {
+    emulate -L zsh
+
+    if (( $# != 1 )); then
+        print "Usage: who_port <port>"
+        return 2
+    fi
+
+    local port="$1"
+    local -a pids
+    pids=(${(f)"$(sudo lsof -t -i tcp:"$port")"})
+
+    if (( ! ${#pids} )); then
+        print "No process in port ${port}"
+    else
+        print "Process in port ${port} found. PID(s): ${(j:, :)pids}"
+    fi
+}

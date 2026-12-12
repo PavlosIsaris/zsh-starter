@@ -1,0 +1,23 @@
+# gpw - generate a random password with openssl.
+#
+# Usage:
+#   gpw [length]
+#
+# Arguments:
+#   length   Number of characters (any positive integer). Default: 64.
+#
+# Examples:
+#   gpw 32
+#   gpw 128
+gpw() {
+    emulate -L zsh
+    local length="${1:-64}"
+
+    if [[ "$length" != <1-> ]]; then
+        print "Usage: gpw [length]"
+        return 2
+    fi
+
+    # base64 gives 4 characters for every 3 bytes; openssl wraps lines at 64 characters.
+    openssl rand -base64 $(( (length * 3 + 3) / 4 )) | tr -d '\n' | cut -c1-"$length"
+}

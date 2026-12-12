@@ -1,0 +1,55 @@
+# zsh-starter: ~/.zshrc is a symlink to this file. See README.md in the repo.
+# Put settings for one machine only in ~/.zshrc.local and API keys in ~/.secrets.zsh.
+
+# Powerlevel10k instant prompt: shows the prompt at once while the rest loads.
+# Keep it at the top. Code that asks for input (passwords, y/n) must go above it.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# The folder of this file inside the repo: %x is this file, :A follows the symlink, :h takes the folder
+ZSH_STARTER_DIR=${${(%):-%x}:A:h}
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY        # save the start time and duration of each command
+setopt INC_APPEND_HISTORY_TIME # write each command to the history file when it ends
+setopt HIST_IGNORE_ALL_DUPS    # keep only the newest copy of a repeated command
+setopt HIST_IGNORE_SPACE       # a command that starts with a space is not saved
+setopt HIST_REDUCE_BLANKS
+
+# -U keeps only the first copy of each entry, so PATH never grows duplicates
+typeset -U path fpath
+path=(~/bin ~/.local/bin ~/.fzf/bin ~/.atuin/bin $path)
+
+# nvm loads on the first call of node, npm, npx, pnpm, yarn or corepack, not at each start
+zstyle ':omz:plugins:nvm' lazy yes
+
+# fzf-tab draws the completion menu, so zsh's own menu stays off
+zstyle ':completion:*' menu no
+
+# Functions: one file per function, loaded on first call
+fpath=($ZSH_STARTER_DIR/functions $ZSH/custom/plugins/zsh-completions/src $fpath)
+autoload -U $ZSH_STARTER_DIR/functions/*(.:t)
+
+# fzf-tab must come before zsh-autosuggestions. zsh-syntax-highlighting must be last.
+plugins=(git nvm rust fzf-tab zsh-autosuggestions you-should-use zsh-syntax-highlighting)
+
+# Before Oh My Zsh, so that it can add plugins (plugins+=(docker)), PATH entries and zstyle settings
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+source $ZSH/oh-my-zsh.sh
+
+(( $+commands[fzf] )) && source <(fzf --zsh)          # Ctrl+T files, Alt+C cd, **<Tab> fuzzy paths
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"   # after fzf, so atuin keeps Ctrl+R
+
+source $ZSH_STARTER_DIR/aliases.zsh
+[[ -r ~/.secrets.zsh ]] && source ~/.secrets.zsh
+
+[[ "$TERM_PROGRAM" == "vscode" ]] && (( $+commands[code] )) && . "$(code --locate-shell-integration-path zsh)"
+
+# To change the prompt, edit ~/.p10k.zsh or run `p10k configure` (it overwrites the file)
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

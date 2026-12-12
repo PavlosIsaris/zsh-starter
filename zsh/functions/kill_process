@@ -1,0 +1,39 @@
+# kill_process - find processes whose full command line matches a term, show them, and kill them (SIGTERM)
+# after confirmation.
+#
+# Usage:
+#   kill_process <search-term>
+#
+# Arguments:
+#   search-term   Pattern (extended regex, as in pgrep -f) matched against the full command line.
+#
+# Examples:
+#   kill_process "php artisan serve"
+kill_process() {
+    emulate -L zsh
+
+    if (( $# != 1 )); then
+        print "Usage: kill_process <search-term>"
+        return 2
+    fi
+
+    local -a pids
+    # pgrep never matches itself; also exclude the current shell.
+    pids=(${(f)"$(pgrep -f -- "$1")"})
+    pids=(${pids:#$$})
+
+    if (( ! ${#pids} )); then
+        print "No process matches: $1"
+        return 1
+    fi
+
+    print "Processes that match '$1':"
+    ps -o pid=,user=,args= -p "${(j:,:)pids}"
+
+    if read -q "?Kill these ${#pids} process(es)? [y/N] "; then
+        print
+        kill -- $pids
+    else
+        print "\nCancelled."
+    fi
+}

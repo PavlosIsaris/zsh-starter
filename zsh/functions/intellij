@@ -1,0 +1,10 @@
+# intellij - open a path in IntelliJ IDEA, detached from the terminal (needs the `idea` launcher in PATH).
+#
+# Usage:
+#   intellij <path>
+#
+# Examples:
+#   intellij .
+intellij() {
+  nohup idea "$1" &>/dev/null &
+}

@@ -1,0 +1,5 @@
+# zsh-starter: ~/.zshenv is a symlink to this file.
+# zsh reads ~/.zshenv for every shell, also for scripts. ~/.zshrc is read only by interactive shells.
+# So only environment that scripts also need goes here.
+
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

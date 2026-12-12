@@ -1,0 +1,50 @@
+# meet - open a Google Meet room in the default browser and print its URL.
+#
+# Usage:
+#   meet [name] [-u|--user <n>]
+#
+# Arguments:
+#   name           Meeting name. It is slugified (lowercase, non-alphanumerics -> "-").
+#                  Without a name, a new random room is created.
+#   -u, --user n   Google account index (0 = first signed-in account).
+#                  Also accepts --user=<n>.
+#   -h, --help     Show usage.
+#
+# Examples:
+#   meet                              # https://meet.google.com/new
+#   meet hello-world --user 2         # https://meet.google.com/lookup/hello-world?authuser=2
+#   meet "Team Sync: Q4 Planning!"    # https://meet.google.com/lookup/team-sync-q4-planning
+#
+# Replaces the npm package google-meet-cli, whose bundled xdg-open does not support KDE Plasma 6.
+meet() {
+    emulate -L zsh
+    setopt extended_glob
+
+    local name="" user="" url
+
+    while (( $# )); do
+        case "$1" in
+            -u|--user) user="$2"; shift 2 ;;
+            --user=*)  user="${1#--user=}"; shift ;;
+            -h|--help)
+                print "Usage: meet [name] [-u|--user <n>]"
+                return 0 ;;
+            *)         name="$1"; shift ;;
+        esac
+    done
+
+    # Slugify: lowercase, every run of non-alphanumerics becomes one dash, trim dashes.
+    local slug="${(L)name}"
+    slug="${slug//[^a-z0-9]##/-}"
+    slug="${${slug##-##}%%-##}"
+
+    if [[ -n "$slug" ]]; then
+        url="https://meet.google.com/lookup/$slug"
+    else
+        url="https://meet.google.com/new"
+    fi
+    [[ -n "$user" ]] && url+="?authuser=$user"
+
+    print "Opening Google Meet: $url"
+    xdg-open "$url" >/dev/null 2>&1 &!
+}

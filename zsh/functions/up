@@ -1,0 +1,18 @@
+# up - go up one or more directory levels.
+#
+# Usage:
+#   up [levels]
+#
+# Arguments:
+#   levels   Number of levels. Default: 1.
+#
+# Examples:
+#   up 3    # same as cd ../../..
+up() {
+   levels=$1
+   levels="${levels:-1}"
+   while [ "$levels" -gt "0" ]; do
+   cd ..
+   levels=$(($levels - 1))
+  done
+}
