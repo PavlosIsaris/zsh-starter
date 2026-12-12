@@ -60,7 +60,8 @@ link "$repo/zsh/p10k.zsh" ~/.p10k.zsh
 
 git -C "$repo" config core.hooksPath .githooks
 
-[[ $(getent passwd "$(id -un)" | cut -d: -f7) == */zsh ]] || chsh -s "$(command -v zsh)"
+# chsh through sudo: plain chsh asks for the user's password, sudo already has its ticket from apt
+[[ $(getent passwd "$(id -un)" | cut -d: -f7) == */zsh ]] || $sudo chsh -s "$(command -v zsh)" "$(id -un)"
 
 cat <<'EOF'
 Done. Next steps:
