@@ -40,6 +40,8 @@ cd <repo path> && ./install.sh
 
 Wait until they report that it ended with "Done". If it failed, read the error they paste, fix the cause, and ask them to run it again (it is safe to run again).
 
+On a machine that already has the plugins, the installer also updates Powerlevel10k, the plugins and fzf with `git pull --ff-only`. A line "WARN: could not update <dir>" means that the clone has local changes: show the user `git -C <dir> status`, and let them decide.
+
 Done when `ls -l ~/.zshrc ~/.zshenv ~/.p10k.zsh` shows 3 symlinks into `<repo>/zsh/`.
 
 ## 4. Write the migrated settings
