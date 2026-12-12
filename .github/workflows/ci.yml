@@ -47,7 +47,7 @@ jobs:
           done
           [[ $(getent passwd "$(id -un)" | cut -d: -f7) == */zsh ]]
           [[ $(git config core.hooksPath) == .githooks ]]
-          fc-list | grep -q "JetBrainsMono Nerd Font"
+          [[ -n $(fc-list "JetBrainsMono Nerd Font") ]]
           # TERM is unset in CI; the prompt needs one
           TERM=xterm-256color zsh -i -c '
             bindkey "^R" | grep -q atuin-search &&

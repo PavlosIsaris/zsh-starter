@@ -39,7 +39,7 @@ if [[ ! -d ~/.nvm ]]; then
 fi
 
 # JetBrainsMono Nerd Font: the prompt icons need it
-if ! fc-list | grep -q "JetBrainsMono Nerd Font"; then
+if [[ -z $(fc-list "JetBrainsMono Nerd Font") ]]; then
   mkdir -p ~/.local/share/fonts/JetBrainsMono
   curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz |
     tar -xJ -C ~/.local/share/fonts/JetBrainsMono
