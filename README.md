@@ -3,6 +3,10 @@
 A fast, ready-to-use zsh setup for Debian and Ubuntu: Oh My Zsh, the Powerlevel10k prompt, 6 well-known plugins, fuzzy search, and a searchable shell history.
 A new terminal opens in about 0.35 s.
 
+<p align="center">
+  <img src="docs/demo.webp" width="732" alt="A terminal with the zsh-starter setup. Typing git st shows a grey suggestion, which is accepted. A reminder says to use the gst alias. Tab after ls opens a fuzzy file list, filtered to tests/. Ctrl+R opens the atuin history search, which finds and runs npm test, and the tests pass.">
+</p>
+
 If you are new to zsh, read [What is in it](#what-is-in-it) first. Each part has a link and a short explanation.
 
 ## Quick start
