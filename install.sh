@@ -11,7 +11,14 @@ $sudo apt-get update -qq
 $sudo apt-get install -y zsh git curl xz-utils fontconfig
 $sudo apt-get install -y eza bat || echo "WARN: eza or bat is not in your apt sources. The show and cat aliases stay off."
 
-clone() { [[ -d $2 ]] || git clone --depth=1 "$1" "$2"; }
+# Clone a repo, or update a clone that is already there. A failed update warns and goes on.
+clone() {
+  if [[ -d $2/.git ]]; then
+    git -C "$2" pull -q --ff-only || echo "WARN: could not update $2. Run git -C $2 status to see why."
+  elif [[ ! -d $2 ]]; then
+    git clone --depth=1 "$1" "$2"
+  fi
+}
 
 # Oh My Zsh: no shell switch, keep ~/.zshrc (the symlink comes last)
 [[ -d ~/.oh-my-zsh ]] ||

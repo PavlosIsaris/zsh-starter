@@ -145,10 +145,10 @@ The prompt icons are Nerd Font characters from the Unicode Private Use Area. Whe
 
 ## Update
 
+Run `./install.sh` again. It updates Powerlevel10k, the plugins and fzf. Then update Oh My Zsh and atuin:
+
 ```bash
 omz update
-for d in ~/.oh-my-zsh/custom/{plugins/*,themes/powerlevel10k}/; do [ -d "$d/.git" ] && git -C "$d" pull --ff-only; done
-cd ~/.fzf && git pull && ./install --bin
 atuin-update
 ```
 
