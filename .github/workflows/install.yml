@@ -25,7 +25,10 @@ jobs:
       # Without git, actions/checkout downloads a folder with no .git, and install.sh needs a repo
       - name: Install git in the container
         if: matrix.container != ''
-        run: apt-get update -qq && apt-get install -y -qq git
+        run: |
+          apt-get update -qq && apt-get install -y -qq git
+          # the job runs as root, the checkout belongs to the runner user: git refuses it without this
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
