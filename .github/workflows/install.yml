@@ -1,0 +1,55 @@
+name: install
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: install.sh on ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04 (user with sudo)
+            container: ''
+          - name: Debian 12 (root, no eza in apt)
+            container: debian:12
+    steps:
+      # Without git, actions/checkout downloads a folder with no .git, and install.sh needs a repo
+      - name: Install git in the container
+        if: matrix.container != ''
+        run: apt-get update -qq && apt-get install -y -qq git
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Run install.sh
+        run: bash install.sh
+
+      - name: Run install.sh again
+        run: bash install.sh
+
+      - name: Check the result
+        shell: bash
+        run: |
+          set -eu
+          for f in .zshrc .zshenv .p10k.zsh; do
+            [[ $(readlink ~/$f) == "$PWD/zsh/${f#.}" ]] || { echo "~/$f is not a link into the repo"; exit 1; }
+          done
+          [[ $(getent passwd "$(id -un)" | cut -d: -f7) == */zsh ]]
+          [[ $(git config core.hooksPath) == .githooks ]]
+          fc-list | grep -q "JetBrainsMono Nerd Font"
+          # TERM is unset in CI; the prompt needs one
+          TERM=xterm-256color zsh -i -c '
+            bindkey "^R" | grep -q atuin-search &&
+            bindkey "^T" | grep -q fzf-file-widget &&
+            [[ $(whence -w up) == "up: function" ]] &&
+            [[ $(whence -w nvm) == "nvm: function" ]] &&
+            alias gst >/dev/null' 2>/dev/null
+          echo "All checks pass."
