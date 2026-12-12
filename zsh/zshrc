@@ -27,6 +27,13 @@ path=(~/bin ~/.local/bin ~/.fzf/bin ~/.atuin/bin $path)
 
 # nvm loads on the first call of node, npm, npx, pnpm, yarn or corepack, not at each start
 zstyle ':omz:plugins:nvm' lazy yes
+# Lazy nvm keeps node off PATH until first use. Put the default version's bin on PATH,
+# so programs started from this shell (hooks, MCP servers, editors) find node.
+() {
+  local v=$(<~/.nvm/alias/default) 2>/dev/null
+  local bins=(~/.nvm/versions/node/v${v#v}*/bin(N/) ~/.nvm/versions/node/*/bin(N/nOn))
+  (( $#bins )) && path+=($bins[1])
+}
 
 # fzf-tab draws the completion menu, so zsh's own menu stays off
 zstyle ':completion:*' menu no

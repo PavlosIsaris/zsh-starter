@@ -46,7 +46,7 @@ The script makes 3 symlinks: `~/.zshrc`, `~/.zshenv` and `~/.p10k.zsh` point to 
 | Plugin | What it does for you | How to use it |
 |---|---|---|
 | [git](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git) (built in) | Short aliases for git commands, and the branch in the prompt. | `gst` = `git status`, `gco` = `git checkout`, `gl` = `git pull`, `gp` = `git push`. Run `alias \| grep git` to see all. |
-| [nvm](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/nvm) (built in) | Loads [nvm](https://github.com/nvm-sh/nvm) (Node Version Manager) only when you first use `node`, `npm`, `npx`, `pnpm` or `yarn`. | Nothing to do. Loading nvm at each start costs up to 2 s. Lazy loading removes that cost. |
+| [nvm](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/nvm) (built in) | Loads [nvm](https://github.com/nvm-sh/nvm) (Node Version Manager) only when you first use `node`, `npm`, `npx`, `pnpm` or `yarn`. | Nothing to do. Loading nvm at each start costs up to 2 s. Lazy loading removes that cost. The default Node version is still on `PATH`, so programs that you start from the shell (editors, AI agent hooks, MCP servers) find `node`. |
 | [rust](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/rust) (built in) | Completion for `rustup` and `cargo`. | Press Tab after `cargo `. If Rust is not installed, it does nothing. |
 | [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | Shows a grey suggestion from your history while you type. | Press → (right arrow) to accept it. |
 | [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) | Colours the command while you type: green if the command exists, red if not. | You see typos before you press Enter. |
