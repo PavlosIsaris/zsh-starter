@@ -16,3 +16,12 @@ To **install** or **repair** the setup on a machine, use the `install-zsh-starte
     ```bash
     docker run --rm -v "$PWD:/src:ro" ubuntu:24.04 bash -c 'cp -r /src ~/zsh-starter && cd ~/zsh-starter && ./install.sh && ./install.sh && zsh -i -c exit'
     ```
+
+## Decisions
+
+Keep these unless the user asks to change them.
+
+- **Powerlevel10k stays for now.** Its README states very limited support and no new features. If it breaks, the planned replacement is [Starship](https://starship.rs/). The switch changes only the prompt: the theme clone in `install.sh`, the p10k lines in `zsh/zshrc`, and `zsh/p10k.zsh`.
+- **The node PATH block in `zsh/zshrc` stays while nvm is lazy.** Without it, programs started from the shell (Claude Code hooks, MCP servers, editors) do not find `node`.
+- **`install.sh` updates existing clones.** An old fzf-tab hangs on the first Tab on Ubuntu 26.04, where uutils `dd` ignores `iflag=nonblock`. Running `install.sh` again must bring every clone up to date.
+- **macOS is not supported yet.** The plan, in order: a `macos-latest` CI job, a Homebrew path in `install.sh` (packages and the font cask), then guards for `apt`, `batcat`, `notify-send` and `xdg-open`.
